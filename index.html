@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- External stylesheet for layout, colors, effects -->
+    <link rel="stylesheet" href="style.css">
+
+    <title>Modern Digital Clock</title>
+</head>
+
+<body>
+
+    <!-- Background decorative shapes (usually animated or blurred via CSS) -->
+    <div class="background-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Main wrapper for the clock UI -->
+    <div class="clock-container">
+
+        <!-- Dynamic date (updated via JS) -->
+        <div class="date-display" id="dateDisplay"></div>
+
+        <!-- Digital clock: hours, minutes, seconds -->
+        <div class="time-display">
+
+            <!-- Hours section -->
+            <div class="time-segment">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">Hours</div>
+            </div>
+
+            <!-- Separator between segments -->
+            <div class="separator">:</div>
+
+            <!-- Minutes section -->
+            <div class="time-segment">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">Minutes</div>
+            </div>
+
+            <div class="separator">:</div>
+
+            <!-- Seconds section -->
+            <div class="time-segment">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">Seconds</div>
+            </div>
+        </div>
+
+        <!-- AM/PM indicator for 12-hour mode -->
+        <div style="text-align: center;">
+            <span class="period" id="period">AM</span>
+        </div>
+
+        <!-- Toggle button to switch between 12-hour and 24-hour modes -->
+        <div class="format-toggle">
+            <button class="toggle-btn" id="formatBtn" onclick="toggleFormat()">
+                Switch to 24-Hour Format
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript handles time updates and format switching -->
+    <script src="script.js"></script>
+</body>
+
+</html>

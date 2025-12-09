@@ -1,0 +1,227 @@
+/* Reset defaults and ensure consistent box sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full-page gradient background + centered layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Container for floating background elements */
+.background-shapes {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Base style for each floating circle */
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    animation: float 20s infinite ease-in-out;
+}
+
+/* Individual sizing/positioning + staggered timing */
+.shape:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.shape:nth-child(2) {
+    width: 200px;
+    height: 200px;
+    top: 60%;
+    right: 10%;
+    animation-delay: 5s;
+}
+
+.shape:nth-child(3) {
+    width: 150px;
+    height: 150px;
+    bottom: 10%;
+    left: 50%;
+    animation-delay: 10s;
+}
+
+/* Smooth floating + rotating motion for background shapes */
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(50px, 50px) rotate(90deg);
+    }
+    50% {
+        transform: translate(0, 100px) rotate(180deg);
+    }
+    75% {
+        transform: translate(-50px, 50px) rotate(270deg);
+    }
+}
+
+/* Glass-style container for the clock */
+.clock-container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 60px 80px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+/* Slight hover expansion */
+.clock-container:hover {
+    transform: scale(1.02);
+}
+
+/* Horizontal layout for hour/min/sec sections */
+.time-display {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Vertical arrangement for time number + label */
+.time-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Main numeric digits */
+.time-value {
+    font-size: 80px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    font-variant-numeric: tabular-nums;
+    min-width: 140px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Small label beneath each number */
+.time-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Animated colon separator */
+.separator {
+    font-size: 80px;
+    color: #fff;
+    font-weight: 700;
+    animation: blink 1s infinite;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Subtle blinking effect for separators */
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.3; }
+}
+
+/* Date shown above the clock */
+.date-display {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* AM/PM indicator styling */
+.period {
+    text-align: center;
+    font-size: 28px;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* Wrapper for the format toggle button */
+.format-toggle {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Button to toggle 12/24-hour modes */
+.toggle-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Hover lift effect */
+.toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Press-down animation */
+.toggle-btn:active {
+    transform: translateY(0);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .clock-container {
+        padding: 40px 30px;
+    }
+
+    .time-value {
+        font-size: 50px;
+        min-width: 90px;
+    }
+
+    .separator {
+        font-size: 50px;
+    }
+
+    .date-display {
+        font-size: 16px;
+    }
+
+    .period {
+        font-size: 20px;
+        padding: 8px 20px;
+    }
+}
